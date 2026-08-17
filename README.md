@@ -1,10 +1,10 @@
-# YouTube Music playlist extractor
-This script returns a TXT, CSV, or JSON file containing detailed song information from any YouTube Music playlist.<br>
-It can extract: **Title, Artist, Album, Link, and Video ID**.
+# PIF - Playlist Info Fetcher
+This repo contain a script that returns a TXT, CSV, or JSON file containing detailed song information from any YouTube Music playlist.<br>
+It can extract: **Title, Artist, Album, Link, and Video ID and duration of the song**.
 
 ## 🚀 How to use
-- Visit a Playlist's page on YouTube Music (URL looks like: `https://music.youtube.com/playlist?list=...`).
-- Scroll down to the bottom manually to load all songs of the playlist.
+- Visit the Playlist's page on YouTube Music (URL looks like: `https://music.youtube.com/playlist?list=...`).
+- Scroll down to the bottom manually to load all html of the songs of the playlist.
 - Press `Ctrl` + `Shift` + `J` or `F12` to open the Developer Console.
 - Copy the script from this repo (found in `YouTube-Music-playlist-extractor.js`).
 - Paste the code into the Developer Console on the YTM Tab, and hit `Enter`.

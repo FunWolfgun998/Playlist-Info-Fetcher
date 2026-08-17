@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Playlist info fetcher</title>
+    <!-- Via Tailwind e il suo config! Rimanagono solo i font e il nostro CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">PIF <span style="font-weight:400; font-size:0.7em; opacity:0.8;">Playlist Info Fetcher</span></div>
+            <nav class="nav-links">
+                <a href="#extractor" class="active" data-i18n="nav.extractor">Extractor</a>
+                <a href="#analytics" data-i18n="nav.analytics">Analytics</a>
+                <a href="#genesis" data-i18n="nav.about">Project</a>
+            </nav>
+            <div class="header-controls">
+                <div class="lang-selector-wrapper">
+                    <select id="lang-select" class="lang-selector">
+                        <option value="en">EN</option>
+                        <option value="it">IT</option>
+                        <option value="es">ES</option>
+                        <option value="fr">FR</option>
+                        <option value="de">DE</option>
+                        <option value="ja">JA</option>
+                    </select>
+                    <span class="material-symbols-outlined lang-arrow">keyboard_arrow_down</span>
+                </div>
+                <button id="theme-toggle" class="theme-btn">
+                    <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- SECTION 1: DROPZONE -->
+        <section id="extractor" class="hero-section">
+            <div class="hero-text">
+                <h1 data-i18n="hero.title">Analytical Engine</h1>
+                <p class="subtitle" data-i18n="hero.subtitle">Process and visualize extracted YouTube Music playlist data.</p>
+                <p class="disclaimer" data-i18n="hero.disclaimer">* Translations may not be fully accurate.</p>
+            </div>
+            
+            <div class="glass-card drop-zone" id="drop-zone">
+                <span class="material-symbols-outlined drop-icon" id="drop-icon">upload_file</span>
+                <h3 id="drop-title" data-i18n="dropzone.title">Drop JSON or CSV Here</h3>
+                <p id="drop-subtitle" data-i18n="dropzone.subtitle">or click to browse local files</p>
+                <button class="btn-primary glow-button" id="drop-btn" data-i18n="dropzone.btn">Select File</button>
+                <input accept=".json,.csv" class="hidden-input" id="file-input" type="file"/>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EXECUTION PROTOCOL -->
+        <section id="protocol">
+            <div class="section-header">
+                <h2 data-i18n="protocol.title">Execution Protocol</h2>
+                <p class="subtitle" data-i18n="protocol.subtitle">Follow the instructions to extract and ingest your YouTube Music data.</p>
+            </div>
+
+            <div class="protocol-grid">
+                <!-- Left: Extraction Guide -->
+                <div class="glass-card guide-card">
+                    <div class="card-header border-bottom">
+                        <span class="material-symbols-outlined icon-primary">menu_book</span>
+                        <h3 data-i18n="guide.box_title">Extraction Guide</h3>
+                    </div>
+                    
+                    <div class="timeline">
+                        <div class="timeline-line"></div>
+                        <!-- Step 1 -->
+                        <div class="timeline-step group">
+                            <div class="step-number">01</div>
+                            <div class="step-content">
+                                <h4 data-i18n="guide.step1_t">Target Acquisition</h4>
+                                <p data-i18n="guide.step1_d">Navigate to YouTube Music and open the designated playlist environment.</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="timeline-step group">
+                            <div class="step-number">02</div>
+                            <div class="step-content">
+                                <h4 data-i18n="guide.step2_t">DOM Population</h4>
+                                <p data-i18n="guide.step2_d">Scroll continuously to the bottom to ensure all DOM nodes are fully rendered in memory.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="timeline-step group">
+                            <div class="step-number">03</div>
+                            <div class="step-content">
+                                <h4 data-i18n="guide.step3_t">Initialize Terminal</h4>
+                                <p data-i18n="guide.step3_d">Access browser DevTools. Press F12 or Ctrl+Shift+J to open Console.</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="timeline-step group">
+                            <div class="step-number">04</div>
+                            <div class="step-content">
+                                <h4 data-i18n="guide.step4_t">Deploy Script</h4>
+                                <p data-i18n="guide.step4_d">Copy the extraction payload from the editor, paste into the console, and execute. Save output.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Code Editor -->
+                <div class="glass-card editor-card">
+                    <div class="editor-header">
+                        <div class="editor-title">
+                            <span class="material-symbols-outlined icon-small">terminal</span>
+                            <span>YouTube-Music-playlist-extractor.js</span>
+                        </div>
+                        <button id="copy-btn" class="btn-outline">
+                            <span class="material-symbols-outlined icon-small">content_copy</span>
+                            <span id="copy-text">Copy Payload</span>
+                        </button>
+                    </div>
+                    <div class="editor-body code-editor-bg scroll-custom">
+                        <pre><code id="visible-code-block">Loading script...</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section class="disabled-section" id="analytics">
+            <div class="dashboard-header border-bottom">
+                <h2 data-i18n="dashboard.title">Analytics Dashboard</h2>
+                <span id="status-badge" class="status-badge waiting" data-i18n="dashboard.status_waiting">Awaiting Data</span>
+            </div>
+            
+            <div class="grid-4">
+                <div class="glass-card kpi-card">
+                    <p data-i18n="kpi.tracks">Total Tracks</p>
+                    <div id="kpi-tracks" class="kpi-value">--</div>
+                </div>
+                <div class="glass-card kpi-card">
+                    <p data-i18n="kpi.artists">Total Artists</p>
+                    <div id="kpi-artists" class="kpi-value">--</div>
+                </div>
+                <div class="glass-card kpi-card">
+                    <p data-i18n="kpi.albums">Unique Albums</p>
+                    <div id="kpi-albums" class="kpi-value">--</div>
+                </div>
+                <div class="glass-card kpi-card">
+                    <p data-i18n="kpi.duration">Duration</p>
+                    <div id="kpi-duration" class="kpi-value">--</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="glass-card list-card">
+                    <h3 class="card-title">
+                        <span class="material-symbols-outlined icon-primary">star</span>
+                        <span data-i18n="dashboard.top_artists">Top Artists</span>
+                    </h3>
+                    <div id="top-artists-list" class="list-container scroll-fade scroll-custom"></div>
+                </div>
+                <div class="glass-card list-card">
+                    <h3 class="card-title">
+                        <span class="material-symbols-outlined icon-primary">album</span>
+                        <span data-i18n="dashboard.top_albums">Top Albums</span>
+                    </h3>
+                    <div id="top-albums-list" class="list-container scroll-fade scroll-custom"></div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="glass-card deep-dive-card">
+                    <div class="card-header dark-bg" data-i18n="dashboard.artist_deep_dive">Artist Deep Dive</div>
+                    <div id="artist-deep-dive" class="deep-dive-body scroll-fade scroll-custom"></div>
+                </div>
+                <div class="glass-card deep-dive-card">
+                    <div class="card-header dark-bg" data-i18n="dashboard.album_deep_dive">Album Analysis</div>
+                    <div id="album-deep-dive" class="deep-dive-body scroll-fade scroll-custom"></div>
+                </div>
+            </div>
+
+            <div class="glass-card table-card">
+                <div class="card-header dark-bg" data-i18n="table.title">Complete Tracklist Export</div>
+                <div class="table-wrapper scroll-fade scroll-custom">
+                    <table>
+                        <thead><tr id="table-head"></tr></thead>
+                        <tbody id="table-body" class="scroll-inner-padding"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- GENESIS SECTION -->
+        <section class="genesis-section" id="genesis">
+            <div class="glass-card about-card">
+                <h2 data-i18n="about.title">Why I Created This Project</h2>
+                <div class="about-text">
+                    <p data-i18n="about.p1">I wanted a way to extract the titles from my favorite playlist so I created this script to do it. I found it very helpful so I ended up upgrading it to have the possibility to extract playlist info for any type of need.</p>
+                    <p data-i18n="about.p2">The analytics page (this page) was born as a secondary add-on to check if the extraction went correctly and to show more useful info about the playlist that is not showed by YouTube Music.</p>
+                </div>
+            </div>
+            <div class="glass-card developer-card">
+                <div class="dev-header">
+                    <div class="dev-avatar"><span class="material-symbols-outlined">terminal</span></div>
+                    <div class="dev-info">
+                        <h2>FunWolfgun998</h2>
+                        <p>Lead Dev</p>
+                    </div>
+                </div>
+                <p class="dev-desc" data-i18n="about.dev_desc">Backend developer working on a compiler as a current project</p>
+                <a href="https://github.com/FunWolfgun998/YouTube-Music-playlist-extractor" target="_blank" class="github-btn">GitHub Repo</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2026 Playlist info fetcher. FunWolfgun998.
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

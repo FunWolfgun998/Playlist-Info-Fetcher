@@ -1,5 +1,5 @@
 // ==========================================
-//   YOUTUBE MUSIC PLAYLIST EXTRACTOR (v3.0)
+//   YOUTUBE MUSIC PLAYLIST EXTRACTOR (v3.1)
 //             FunWolfgun998© 2026
 // ==========================================
 
@@ -12,14 +12,14 @@
     // Field selection and ordering
     let fieldsPrompt = prompt(
         "1/5. Which fields do you want to extract and in what ORDER?\n" +
-        "(Type the numbers consecutively, e.g., '214' for Artist, Title, Link)\n" +
-        "1: Title\n2: Artist\n3: Album\n4: Link\n5: Video ID", 
-        "12345"
-    ) || "12345";
+        "(Type the numbers consecutively, e.g., '2146' for Artist, Title, Link, Duration)\n" +
+        "1: Title\n2: Artist\n3: Album\n4: Link\n5: Video ID\n6: Duration", 
+        "123456"
+    ) || "123456";
     
     // Remove invalid characters and duplicates to create a clean sequence
-    let sequence = Array.from(new Set(fieldsPrompt.replace(/[^1-5]/g, '').split('')));
-    if (sequence.length === 0) sequence = ["1", "2", "3", "4", "5"]; // Fallback if empty
+    let sequence = Array.from(new Set(fieldsPrompt.replace(/[^1-6]/g, '').split('')));
+    if (sequence.length === 0) sequence = ["1", "2", "3", "4", "5", "6"]; // Fallback if empty
 
     // Map numbers to actual data keys and column names
     const fieldMap = {
@@ -27,7 +27,8 @@
         "2": { key: "artist", label: "Artist" },
         "3": { key: "album", label: "Album" },
         "4": { key: "link", label: "Link" },
-        "5": { key: "id", label: "ID" }
+        "5": { key: "id", label: "ID" },
+        "6": { key: "duration", label: "Duration" }
     };
 
     const selectedFields = sequence.map(num => fieldMap[num]);
@@ -59,18 +60,14 @@
     let fileName = prompt("5/5. Enter the filename (without extension):", "my_playlist") || "playlist_export";
 
     // --- HELPER FUNCTION: SPLIT COLLABORATIONS ---
-    // This splits strings like "Artist A & Artist B" or "Singer feat. Rapper" into arrays for accurate frequency counting
     function getIndividualArtists(artistString) {
         if (!artistString) return ["Unknown"];
-        // Regex to split by: comma, &, e, and, x, feat., ft. (with word boundaries)
         const separators = /,\s*|\s+&\s+|\s+\be\b\s+|\s+\band\b\s+|\s+\bx\b\s+|\s+\bfeat\.?\b\s+|\s+\bft\.?\b\s+/i;
         let artists = artistString.split(separators).map(a => a.trim()).filter(a => a);
         return artists.length > 0 ? artists : ["Unknown"];
     }
 
     // --- EXTRACTION PROCESS ---
-    
-    // Select only the actual playlist items, ignoring "Suggested Songs" panels
     const songElements = document.querySelectorAll('ytmusic-playlist-shelf-renderer ytmusic-responsive-list-item-renderer');
     let extractedData = [];
 
@@ -82,11 +79,33 @@
             const secondaryCols = song.querySelectorAll('.secondary-flex-columns yt-formatted-string');
             const linkTag = song.querySelector('a[href*="watch?v="]');
             
+            // Estrazione mirata e robusta della durata
+            let rawDuration = "";
+            const durationEl = song.querySelector('yt-formatted-string.fixed-column');
+            if (durationEl) {
+                rawDuration = durationEl.innerText.replace(/[\n\r]/g, "").trim();
+            } else {
+                // Ricerca ciclica tra le colonne fisse cercando la presenza di ":" (formato tempo)
+                const fixedColumns = song.querySelectorAll('.fixed-column');
+                for (const col of fixedColumns) {
+                    const text = col.innerText.replace(/[\n\r]/g, "").trim();
+                    if (text.includes(':')) {
+                        rawDuration = text;
+                        break;
+                    }
+                }
+            }
+
+            // Fallback nel caso in cui non sia stata ancora trovata la durata
+            if (!rawDuration) {
+                const fallbackDurationEl = song.querySelector('.duration-column') || song.querySelector('.duration');
+                rawDuration = fallbackDurationEl ? fallbackDurationEl.innerText.replace(/[\n\r]/g, "").trim() : "";
+            }
+            
             let rawTitle = titleEl ? titleEl.innerText.replace(/[\n\r]/g, "").trim() : "";
             let rawArtist = secondaryCols.length > 0 ? secondaryCols[0].innerText.replace(/[\n\r]/g, "").trim() : "";
             let rawAlbum = secondaryCols.length > 1 ? secondaryCols[1].innerText.replace(/[\n\r]/g, "").trim() : "";
             
-            // Skip "Deleted" or "Private" videos that lose their title data
             if (!rawTitle || rawTitle.includes("[Deleted") || rawTitle.includes("[Private") || rawTitle.includes("[Video ")) {
                 return; 
             }
@@ -98,29 +117,26 @@
                     rawId = new URL(linkTag.href).searchParams.get("v") || "";
                     if (rawId) rawLink = `https://music.youtube.com/watch?v=${rawId}`;
                 } catch (e) {
-                    console.warn("Could not parse URL, skipping ID extraction for a row.");
+                    console.warn("Could not parse URL, skipping ID extraction.");
                 }
             }
 
-            const rawDataMap = { title: rawTitle, artist: rawArtist, album: rawAlbum, link: rawLink, id: rawId };
+            const rawDataMap = { title: rawTitle, artist: rawArtist, album: rawAlbum, link: rawLink, id: rawId, duration: rawDuration };
 
-            // Ensure the object contains at least a valid Title or Artist
             if (rawTitle || rawArtist) {
                 let finalSongObject = {};
                 
-                // Populate the final object exactly in the user's chosen order
                 selectedFields.forEach(field => {
                     finalSongObject[field.key] = rawDataMap[field.key];
                 });
 
-                // Attach hidden properties (prefixed with _) for accurate sorting logic
                 const splitArtists = getIndividualArtists(rawArtist);
                 
                 finalSongObject._rawTitle = rawTitle || "";
                 finalSongObject._rawAlbum = rawAlbum || "";
                 finalSongObject._fullArtistString = rawArtist || "Unknown";
-                finalSongObject._primaryArtist = splitArtists[0]; // Used to group collab songs under the main artist
-                finalSongObject._allArtists = splitArtists; // Array of all artists to calculate exact frequency
+                finalSongObject._primaryArtist = splitArtists[0];
+                finalSongObject._allArtists = splitArtists;
 
                 extractedData.push(finalSongObject);
             }
@@ -135,8 +151,6 @@
     }
 
     // --- DATA ANALYTICS & SORTING ---
-    
-    // Calculate how many songs each INDIVIDUAL artist has
     const artistFreq = {};
     extractedData.forEach(song => {
         song._allArtists.forEach(artist => {
@@ -144,7 +158,6 @@
         });
     });
 
-    // Apply sorting based on the Primary Artist (so collabs are grouped with the main artist)
     switch (sortBy) {
         case "2":
             extractedData.sort((a, b) => a._primaryArtist.localeCompare(b._primaryArtist));
@@ -156,14 +169,12 @@
             extractedData.sort((a, b) => a._rawAlbum.localeCompare(b._rawAlbum));
             break;
         case "5":
-            // Descending frequency based on the Primary Artist
             extractedData.sort((a, b) => {
                 let diff = artistFreq[b._primaryArtist] - artistFreq[a._primaryArtist];
                 return diff === 0 ? a._primaryArtist.localeCompare(b._primaryArtist) : diff;
             });
             break;
         case "6":
-            // Ascending frequency based on the Primary Artist
             extractedData.sort((a, b) => {
                 let diff = artistFreq[a._primaryArtist] - artistFreq[b._primaryArtist];
                 return diff === 0 ? a._primaryArtist.localeCompare(b._primaryArtist) : diff;
@@ -171,7 +182,6 @@
             break;
     }
     
-    // Remove the hidden sorting fields before exporting (crucial for JSON format)
     extractedData.forEach(item => {
         delete item._rawTitle;
         delete item._rawAlbum;
@@ -181,7 +191,6 @@
     });
 
     // --- FORMATTING & DOWNLOADING ---
-    
     let finalContent = "";
     let mimeType = "text/plain";
     let fullFileName = `${fileName}.${fileFormat}`;
@@ -194,11 +203,9 @@
 
         case "csv":
             mimeType = "text/csv";
-            // Create CSV Header based on user order
             const headers = selectedFields.map(f => f.label);
             finalContent += headers.join(",") + "\n";
             
-            // Add all rows and escape double quotes
             extractedData.forEach(item => {
                 let row = selectedFields.map(field => {
                     const txt = item[field.key] || "";
@@ -211,17 +218,15 @@
         case "txt":
         default:
             mimeType = "text/plain";
-            // Join lines with the user-selected separator
             extractedData.forEach(item => {
                 let row = selectedFields
                     .map(field => item[field.key])
-                    .filter(val => val !== undefined && val !== ""); // Remove empty parts
+                    .filter(val => val !== undefined && val !== "");
                 finalContent += row.join(separator) + "\n";
             });
             break;
     }
 
-    // File Download Logic
     const blob = new Blob([finalContent], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const linkElement = document.createElement('a');
@@ -231,13 +236,9 @@
     document.body.appendChild(linkElement);
     linkElement.click();
     document.body.removeChild(linkElement);
-    URL.revokeObjectURL(url); // Clean memory
+    URL.revokeObjectURL(url);
 
-    // --- CONSOLE DASHBOARD & LEADERBOARD ---
-    
-    // Sort individuals artists by frequency (highest to lowest) for the console
-    const sortedLeaderboard = Object.entries(artistFreq)
-        .sort((a, b) => b[1] - a[1]);
+    const sortedLeaderboard = Object.entries(artistFreq).sort((a, b) => b[1] - a[1]);
 
     console.log("==========================================");
     console.log("🎉 EXTRACTION COMPLETE!");
