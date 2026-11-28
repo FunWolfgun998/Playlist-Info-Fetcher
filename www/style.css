@@ -11,6 +11,7 @@
     --surface: rgba(255, 255, 255, 0.7);
     --surface-solid: #ffffff;
     --surface-container: #f8fafc;
+    --surface-container-low: #f1f5f9;
     --border-subtle: #e2e8f0;
     --border-strong: #cbd5e1;
 
@@ -302,6 +303,8 @@ body, .header, .glass-card, .code-editor-bg, h1, h2, h3, h4, p, span, a, button,
 .dd-item h4 { font-size: 12px; color: var(--color-primary); margin-bottom: 8px; }
 .dd-list { border-left: 1px solid var(--border-strong); padding-left: 12px; display: flex; flex-direction: column; gap: 4px; }
 .dd-list div { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd-list a { color: inherit; text-decoration: none; }
+.dd-list a:hover { text-decoration: underline; }
 
 /* Table */
 .table-card { overflow: hidden; }
@@ -345,6 +348,7 @@ td.mono-small { font-family: var(--font-mono); font-size: 10px; opacity: 0.6; }
     margin-bottom: 20px; 
     background: linear-gradient(90deg, var(--color-primary), #38bdf8);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 

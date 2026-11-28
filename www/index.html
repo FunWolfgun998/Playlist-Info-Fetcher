@@ -4,6 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Playlist info fetcher</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="style.css">
@@ -40,9 +41,9 @@
         <!-- SECTION 1: DROPZONE -->
         <section id="extractor" class="hero-section">
             <div class="hero-text">
-                <h1 data-i18n="hero.title">Analytical Engine</h1>
-                <p class="subtitle" data-i18n="hero.subtitle">Process and visualize extracted playlist data.</p>
-                <p class="disclaimer" data-i18n="hero.disclaimer">* Translations may not be fully accurate.</p>
+                <h1 data-i18n="hero.title">Graphical data visualization</h1>
+                <p class="subtitle" data-i18n="hero.subtitle">Process and visualize your exported music playlist data</p>
+                <p class="disclaimer" data-i18n="hero.disclaimer"></p>
             </div>
             
             <div class="glass-card drop-zone" id="drop-zone">
@@ -74,28 +75,28 @@
                         <div class="timeline-step group">
                             <div class="step-number">01</div>
                             <div class="step-content">
-                                <h4 data-i18n="guide.step1_t">Target Acquisition</h4>
-                                <p data-i18n="guide.step1_d">Navigate to YouTube Music and open the designated playlist environment.</p>
+                                <h4 data-i18n="guide.step1_t">Step 1: Access Playlist</h4>
+                                <p data-i18n="guide.step1_d">Navigate to your target YouTube Music playlist in a desktop browser.</p>
                             </div>
                         </div>
                         <div class="timeline-step group">
                             <div class="step-number">02</div>
                             <div class="step-content">
-                                <h4 data-i18n="guide.step2_t">DOM Population</h4>
-                                <p data-i18n="guide.step2_d">Scroll continuously to the bottom to ensure all DOM nodes are fully rendered in memory.</p>
+                                <h4 data-i18n="guide.step2_t">Step 2: Load All Tracks</h4>
+                                <p data-i18n="guide.step2_d">Scroll to the absolute bottom of the playlist to ensure all songs are loaded.</p>
                             </div>
                         </div>
                         <div class="timeline-step group">
                             <div class="step-number">03</div>
                             <div class="step-content">
-                                <h4 data-i18n="guide.step3_t">Initialize Terminal</h4>
-                                <p data-i18n="guide.step3_d">Access browser DevTools. Press F12 or Ctrl+Shift+J to open Console.</p>
+                                <h4 data-i18n="guide.step3_t">Step 3: Initialize Terminal</h4>
+                                <p data-i18n="guide.step3_d">Open DevTools (F12) > Console. Paste and run the extractor.</p>
                             </div>
                         </div>
                         <div class="timeline-step group">
                             <div class="step-number">04</div>
                             <div class="step-content">
-                                <h4 data-i18n="guide.step4_t">Deploy Script</h4>
+                                <h4 data-i18n="guide.step4_t">Step 4: Deploy Script</h4>
                                 <p data-i18n="guide.step4_d">Copy the extraction payload from the editor, paste into the console, and execute. Save output.</p>
                             </div>
                         </div>
@@ -111,7 +112,7 @@
                         </div>
                         <button id="copy-btn" class="btn-outline">
                             <span class="material-symbols-outlined icon-small">content_copy</span>
-                            <span id="copy-text">Copy Payload</span>
+                            <span id="copy-text" data-i18n="btn.copy">Copy Payload</span>
                         </button>
                     </div>
                     <div class="editor-body code-editor-bg scroll-custom">
@@ -143,7 +144,7 @@
                     <div id="kpi-albums" class="kpi-value">--</div>
                 </div>
                 <div class="glass-card kpi-card" id="kpi-card-duration">
-                    <p data-i18n="kpi.duration">Duration</p>
+                    <p data-i18n="kpi.duration">Total Duration</p>
                     <div id="kpi-duration" class="kpi-value">--</div>
                 </div>
             </div>
@@ -195,8 +196,8 @@
             <div class="glass-card about-card">
                 <h2 data-i18n="about.title">Why I Created This Project</h2>
                 <div class="about-text">
-                    <p data-i18n="about.p1">I wanted a way to extract the titles from my favorite playlist so I created this script to do it. I found it very helpful so I ended up upgrading it to have the possibility to extract playlist info for any type of need.</p>
-                    <p data-i18n="about.p2">The analytics page (this page) was born as a secondary add-on to check if the extraction went correctly and to show more useful info about the playlist that is not showed by YouTube Music.</p>
+                    <p data-i18n="about.p1">I wanted a way to extract the titles from my favorite playlist so I created this script to do it. I found it very helpful so I ended up upgrading it to have the possibility to extract playlist info for any type of need and use.</p>
+                    <p data-i18n="about.p2">The analytics page (this page) was born as a secondary add-on to check if the extraction went correctly and to show more useful info about the playlist that is not showed normally.</p>
                 </div>
             </div>
             <div class="glass-card developer-card">
@@ -207,8 +208,8 @@
                         <p>Lead Dev</p>
                     </div>
                 </div>
-                <p class="dev-desc" data-i18n="about.dev_desc">Backend developer working on a compiler as a current project</p>
-                <a href="https://github.com/FunWolfgun998/YouTube-Music-playlist-extractor" target="_blank" class="github-btn">GitHub Repo</a>
+                <p class="dev-desc" data-i18n="about.dev_desc">PIF Creator passionate about low-level backend engineering, currently focused on compiler construction and data automation.</p>
+                <a href="https://github.com/FunWolfgun998/YouTube-Music-playlist-extractor" target="_blank" rel="noopener noreferrer" class="github-btn">GitHub Repo</a>
             </div>
         </section>
     </main>
