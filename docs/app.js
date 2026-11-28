@@ -78,8 +78,7 @@ document.getElementById('copy-btn').addEventListener('click', () => {
 async function loadExtractorScript() {
     const sources = [
         '../YouTube-Music-playlist-extractor.js',
-        'https://raw.githubusercontent.com/FunWolfgun998/YouTube-Music-playlist-extractor/main/YouTube-Music-playlist-extractor.js'
-    ];
+        'https://raw.githubusercontent.com/FunWolfgun998/Playlist-Info-Fetcher/main/YouTube-Music-playlist-extractor.js'    ];
 
     for (const url of sources) {
         try {
