@@ -4,7 +4,6 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Playlist info fetcher</title>
-    <!-- Via Tailwind e il suo config! Rimanagono solo i font e il nostro CSS -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="style.css">
@@ -42,7 +41,7 @@
         <section id="extractor" class="hero-section">
             <div class="hero-text">
                 <h1 data-i18n="hero.title">Analytical Engine</h1>
-                <p class="subtitle" data-i18n="hero.subtitle">Process and visualize extracted YouTube Music playlist data.</p>
+                <p class="subtitle" data-i18n="hero.subtitle">Process and visualize extracted playlist data.</p>
                 <p class="disclaimer" data-i18n="hero.disclaimer">* Translations may not be fully accurate.</p>
             </div>
             
@@ -59,7 +58,7 @@
         <section id="protocol">
             <div class="section-header">
                 <h2 data-i18n="protocol.title">Execution Protocol</h2>
-                <p class="subtitle" data-i18n="protocol.subtitle">Follow the instructions to extract and ingest your YouTube Music data.</p>
+                <p class="subtitle" data-i18n="protocol.subtitle">Follow the instructions to extract and ingest your playlist data.</p>
             </div>
 
             <div class="protocol-grid">
@@ -72,7 +71,6 @@
                     
                     <div class="timeline">
                         <div class="timeline-line"></div>
-                        <!-- Step 1 -->
                         <div class="timeline-step group">
                             <div class="step-number">01</div>
                             <div class="step-content">
@@ -80,7 +78,6 @@
                                 <p data-i18n="guide.step1_d">Navigate to YouTube Music and open the designated playlist environment.</p>
                             </div>
                         </div>
-                        <!-- Step 2 -->
                         <div class="timeline-step group">
                             <div class="step-number">02</div>
                             <div class="step-content">
@@ -88,7 +85,6 @@
                                 <p data-i18n="guide.step2_d">Scroll continuously to the bottom to ensure all DOM nodes are fully rendered in memory.</p>
                             </div>
                         </div>
-                        <!-- Step 3 -->
                         <div class="timeline-step group">
                             <div class="step-number">03</div>
                             <div class="step-content">
@@ -96,7 +92,6 @@
                                 <p data-i18n="guide.step3_d">Access browser DevTools. Press F12 or Ctrl+Shift+J to open Console.</p>
                             </div>
                         </div>
-                        <!-- Step 4 -->
                         <div class="timeline-step group">
                             <div class="step-number">04</div>
                             <div class="step-content">
@@ -133,34 +128,36 @@
                 <span id="status-badge" class="status-badge waiting" data-i18n="dashboard.status_waiting">Awaiting Data</span>
             </div>
             
-            <div class="grid-4">
-                <div class="glass-card kpi-card">
+            <!-- Grid Modulare per i KPI -->
+            <div class="kpi-grid">
+                <div class="glass-card kpi-card" id="kpi-card-tracks">
                     <p data-i18n="kpi.tracks">Total Tracks</p>
                     <div id="kpi-tracks" class="kpi-value">--</div>
                 </div>
-                <div class="glass-card kpi-card">
+                <div class="glass-card kpi-card" id="kpi-card-artists">
                     <p data-i18n="kpi.artists">Total Artists</p>
                     <div id="kpi-artists" class="kpi-value">--</div>
                 </div>
-                <div class="glass-card kpi-card">
+                <div class="glass-card kpi-card" id="kpi-card-albums">
                     <p data-i18n="kpi.albums">Unique Albums</p>
                     <div id="kpi-albums" class="kpi-value">--</div>
                 </div>
-                <div class="glass-card kpi-card">
+                <div class="glass-card kpi-card" id="kpi-card-duration">
                     <p data-i18n="kpi.duration">Duration</p>
                     <div id="kpi-duration" class="kpi-value">--</div>
                 </div>
             </div>
 
-            <div class="grid-2">
-                <div class="glass-card list-card">
+            <!-- Griglia Modulare per i Top -->
+            <div class="grid-analytics" id="top-lists-grid">
+                <div class="glass-card list-card" id="top-artists-card">
                     <h3 class="card-title">
                         <span class="material-symbols-outlined icon-primary">star</span>
                         <span data-i18n="dashboard.top_artists">Top Artists</span>
                     </h3>
                     <div id="top-artists-list" class="list-container scroll-fade scroll-custom"></div>
                 </div>
-                <div class="glass-card list-card">
+                <div class="glass-card list-card" id="top-albums-card">
                     <h3 class="card-title">
                         <span class="material-symbols-outlined icon-primary">album</span>
                         <span data-i18n="dashboard.top_albums">Top Albums</span>
@@ -169,17 +166,19 @@
                 </div>
             </div>
 
-            <div class="grid-2">
-                <div class="glass-card deep-dive-card">
+            <!-- Griglia Modulare per i Deep Dive -->
+            <div class="grid-analytics" id="deep-dive-grid">
+                <div class="glass-card deep-dive-card" id="artist-deep-dive-card">
                     <div class="card-header dark-bg" data-i18n="dashboard.artist_deep_dive">Artist Deep Dive</div>
                     <div id="artist-deep-dive" class="deep-dive-body scroll-fade scroll-custom"></div>
                 </div>
-                <div class="glass-card deep-dive-card">
+                <div class="glass-card deep-dive-card" id="album-deep-dive-card">
                     <div class="card-header dark-bg" data-i18n="dashboard.album_deep_dive">Album Analysis</div>
                     <div id="album-deep-dive" class="deep-dive-body scroll-fade scroll-custom"></div>
                 </div>
             </div>
 
+            <!-- Tabella Export -->
             <div class="glass-card table-card">
                 <div class="card-header dark-bg" data-i18n="table.title">Complete Tracklist Export</div>
                 <div class="table-wrapper scroll-fade scroll-custom">
