@@ -22,7 +22,7 @@ Prefer a visual walkthrough? Use the official **[PIF Web Page](https://funwolfgu
 The **[PIF Web Page](https://funwolfgun998.github.io/Playlist-Info-Fetcher/)** does **not** collect, store, or transmit any kind of data. Everything runs completely locally in your browser on your own machine.
 
 ## Notes & Issues
-This project was created with the assistance of AI. If you encounter any bugs or issues, please report them in the **[Issues](https://github.com/FunWolfgun998/Playlist-Info-Fetcher/issues)** section!
+This project was created with the use of AI both for the script and the web page. If you encounter any bugs or issues, please report them in the **[Issues](https://github.com/FunWolfgun998/Playlist-Info-Fetcher/issues)** section!
 
 ---
 Star :star: this repo if it was useful. Follow my GitHub Profile if you appreciated this little project!
